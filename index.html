@@ -98,70 +98,118 @@
 
     .hero {
       position: relative;
-      display: grid;
-      min-height: 650px;
-      align-items: center;
+      height: min(790px, calc(100svh - 76px));
+      min-height: 620px;
       overflow: hidden;
-      padding-block: 94px 105px;
+      padding-inline: 24px;
+      background: #f7f6f2;
+      color: #292824;
+      isolation: isolate;
     }
-    .hero::before {
+    .hero-stage {
+      position: relative;
+      width: min(1440px, 100%);
+      height: 100%;
+      min-height: inherit;
+      margin-inline: auto;
+    }
+    .hero-note {
       position: absolute;
-      top: 4%;
-      right: -14%;
-      width: min(660px, 70vw);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(113, 73, 198, .17), rgba(89, 52, 164, .06) 38%, transparent 70%);
-      content: "";
+      z-index: 4;
+      top: 13%;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: #292824;
+      animation: note-arrive .7s ease-out both;
+    }
+    .hero-intro { left: 10%; animation-delay: .18s; }
+    .hero-student { right: 10%; animation-delay: .32s; }
+    .hero-greeting, .student-label { display: flex; flex-direction: column; margin: 0; }
+    .hero-greeting span:first-child {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .1em;
+    }
+    .hero-greeting span:last-child, .student-label span:last-child {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(19px, 2vw, 25px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.15;
+    }
+    .student-label span:first-child { font-size: 14px; letter-spacing: .025em; }
+    .student-label span:last-child { font-family: inherit; font-size: 17px; letter-spacing: -.02em; }
+    .portrait {
+      position: absolute;
+      z-index: 2;
+      top: 54%;
+      left: 50%;
+      margin: 0;
+      width: clamp(320px, 32vw, 430px);
+      height: min(570px, 76%);
+      overflow: hidden;
+      border-radius: 47% 47% 1px 1px / 19% 19% 1px 1px;
+      transform: translate(-50%, -50%);
+      animation: portrait-arrive 1s .12s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 76%;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+    }
+    .orbit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
       pointer-events: none;
     }
-    .hero-grid { position: relative; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 42px; }
-    .hero-copy { position: relative; z-index: 1; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent-bright); font-size: 12px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
-    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 13px rgba(167, 139, 250, .8); }
-    h1 { margin: 20px 0 14px; font-size: clamp(42px, 5vw, 66px); line-height: 1.08; letter-spacing: -.065em; }
-    h1 span { color: var(--accent-bright); }
-    .hero h2 { max-width: 610px; margin: 0; font-size: clamp(27px, 3.2vw, 43px); line-height: 1.2; letter-spacing: -.05em; }
-    .hero-description { max-width: 490px; margin: 22px 0 28px; color: var(--muted); font-size: 16px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .status { display: inline-flex; align-items: center; gap: 9px; margin-top: 30px; color: #b7b4c0; font-size: 12px; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #62c79b; box-shadow: 0 0 12px rgba(98, 199, 155, .44); }
-    .hero-visual { position: relative; display: grid; min-height: 390px; place-items: center; }
-    .visual-orbit { position: absolute; width: min(350px, 80%); aspect-ratio: 1; border: 1px solid rgba(196, 181, 253, .12); border-radius: 50%; transform: rotate(-24deg) scaleY(.57); }
-    .visual-orbit::before, .visual-orbit::after { position: absolute; inset: 12%; border: 1px solid rgba(196, 181, 253, .1); border-radius: 50%; content: ""; }
-    .visual-orbit::after { inset: 25%; border-color: rgba(196, 181, 253, .13); }
-    .visual-core {
-      position: relative;
-      display: grid;
-      width: 174px;
-      aspect-ratio: 1;
-      place-items: center;
-      border: 1px solid rgba(221, 210, 255, .27);
-      border-radius: 38px;
-      background: linear-gradient(145deg, rgba(167, 139, 250, .18), rgba(22, 18, 33, .85) 65%);
-      box-shadow: 0 0 80px rgba(124, 84, 208, .23), inset 0 1px rgba(255, 255, 255, .12);
-      transform: rotate(-8deg);
+    .orbit-back { z-index: 1; }
+    .orbit-front { z-index: 3; }
+    .orbit-svg path {
+      fill: none;
+      stroke: #302f2b;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.15;
+      vector-effect: non-scaling-stroke;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: orbit-draw 2s cubic-bezier(.45, 0, .25, 1) forwards;
     }
-    .visual-core span { color: var(--accent-bright); font-size: 66px; font-weight: 750; letter-spacing: -.12em; transform: rotate(8deg) translateX(-3px); }
-    .float-chip {
-      position: absolute;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      border: 1px solid rgba(255, 255, 255, .1);
-      border-radius: 10px;
-      background: rgba(18, 17, 25, .88);
-      color: #d3cfde;
-      font-size: 11px;
-      box-shadow: 0 10px 32px rgba(0, 0, 0, .24);
+    .orbit-svg .orbit-secondary { opacity: .78; animation-delay: .22s; }
+    .orbit-svg .orbit-drift {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbit-drift 18s 2s ease-in-out infinite alternate;
     }
-    .float-chip svg { width: 15px; height: 15px; color: var(--accent-bright); }
-    .chip-one { top: 18%; left: 4%; }
-    .chip-two { top: 31%; right: 0; }
-    .chip-three { bottom: 17%; left: 9%; }
-    .chip-four { right: 6%; bottom: 13%; }
-    .scroll-cue { position: absolute; right: 0; bottom: 34px; left: 0; text-align: center; color: #797685; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .orbit-svg text {
+      fill: #302f2b;
+      font: italic 15px Georgia, "Times New Roman", serif;
+      letter-spacing: .025em;
+      opacity: 0;
+      animation: note-arrive .7s .9s ease-out forwards;
+    }
+    .orbit-mobile { display: none; }
+    @keyframes orbit-draw { to { stroke-dashoffset: 0; } }
+    @keyframes orbit-drift {
+      from { transform: translate(-3px, 1px) rotate(-.18deg); }
+      to { transform: translate(3px, -1px) rotate(.18deg); }
+    }
+    @keyframes portrait-arrive {
+      from { opacity: 0; translate: 0 10px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @keyframes note-arrive {
+      from { opacity: 0; translate: 0 6px; }
+      to { opacity: 1; translate: 0 0; }
+    }
 
     .section { padding-block: 100px; border-top: 1px solid rgba(255, 255, 255, .055); }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 39px; }
@@ -208,10 +256,6 @@
 
     @media (max-width: 900px) {
       .nav-links { gap: 19px; }
-      .hero-grid { grid-template-columns: 1fr .8fr; gap: 12px; }
-      .hero-visual { min-height: 330px; }
-      .visual-core { width: 145px; }
-      .visual-core span { font-size: 55px; }
       .about-grid { gap: 34px; }
       .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -236,17 +280,20 @@
       .nav-links.is-open { display: flex; flex-direction: column; }
       .nav-links a { display: block; padding: 12px 4px; }
       .nav-links .mobile-resume { display: block; margin-top: 8px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 8px; text-align: center; }
-      .hero { min-height: 0; padding-block: 79px 75px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 10px; }
-      .hero-visual { min-height: 290px; }
-      .visual-core { width: 132px; border-radius: 30px; }
-      .visual-core span { font-size: 51px; }
-      .visual-orbit { width: 275px; }
-      .chip-one { top: 15%; left: 9%; }
-      .chip-two { top: 28%; right: 6%; }
-      .chip-three { bottom: 14%; left: 10%; }
-      .chip-four { right: 7%; bottom: 12%; }
-      .scroll-cue { display: none; }
+      .hero { height: min(720px, calc(100svh - 68px)); min-height: 620px; padding-inline: 18px; }
+      .hero-stage { min-height: 0; }
+      .hero-note { top: 7%; }
+      .hero-intro { left: 4%; }
+      .hero-student { right: 4%; }
+      .hero-greeting span:first-child { font-size: 11px; }
+      .hero-greeting span:last-child { font-size: 20px; }
+      .student-label span:first-child { font-size: 12px; }
+      .student-label span:last-child { font-size: 15px; }
+      .portrait { top: 57%; width: min(72vw, 300px); height: min(455px, 68%); }
+      .portrait img { object-position: center 66%; }
+      .orbit-desktop { display: none; }
+      .orbit-mobile { display: block; }
+      .orbit-svg text { font-size: 13px; }
       .section { padding-block: 73px; }
       .section-heading { align-items: start; flex-direction: column; gap: 13px; margin-bottom: 27px; }
       .about-grid { grid-template-columns: 1fr; gap: 25px; }
@@ -259,12 +306,13 @@
     @media (max-width: 390px) {
       .interest-grid { grid-template-columns: 1fr; }
       .skills-grid { grid-template-columns: 1fr; }
-      .hero-actions .button { padding-inline: 14px; }
-      .float-chip { padding: 7px 9px; font-size: 10px; }
+      .portrait { width: min(80vw, 310px); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
       .reveal { opacity: 1; transform: none; }
+      .hero-note, .portrait, .orbit-svg .orbit-drift { animation: none; }
+      .orbit-svg path, .orbit-svg text { stroke-dashoffset: 0; opacity: 1; animation: none; }
     }
   </style>
 </head>
@@ -293,28 +341,47 @@
 
   <main>
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A curious mind, building in public</div>
-          <h1 id="hero-title">Hey, I'm <span>Chaitanya.</span></h1>
-          <h2>Developer. Creator.<br>Problem Solver.</h2>
-          <p class="hero-description">I build software, explore emerging technologies, and turn ideas into real-world projects.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">View My Work <span aria-hidden="true">↗</span></a>
-            <a class="button" href="#contact">Let's Connect <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="status"><span class="status-dot" aria-hidden="true"></span> Currently learning &amp; building</div>
+      <div class="hero-stage">
+        <div class="hero-note hero-intro">
+          <h1 class="hero-greeting" id="hero-title"><span>HELLO,</span><span>it's Chaitanya</span></h1>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="visual-orbit"></div>
-          <div class="visual-core"><span>C.</span></div>
-          <div class="float-chip chip-one"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></svg>Code</div>
-          <div class="float-chip chip-two"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>Curiosity</div>
-          <div class="float-chip chip-three"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1m-8.6 8.6-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>Ideas</div>
-          <div class="float-chip chip-four"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19V5m0 14h15M8 15l3-4 3 2 5-6"/></svg>Iteration</div>
+        <div class="hero-note hero-student">
+          <p class="student-label"><span>A B.tech</span><span>Student</span></p>
         </div>
+        <svg class="orbit-svg orbit-back orbit-desktop" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true">
+          <g class="orbit-drift">
+            <path pathLength="1" d="M 184 397 C 207 286 378 218 553 239 C 724 216 954 267 1007 382 C 1052 488 844 568 643 537 C 449 559 188 516 184 397 Z"/>
+            <path class="orbit-secondary" pathLength="1" d="M 248 447 C 198 365 286 300 441 286 C 615 238 877 294 971 416 C 1041 506 853 585 662 552 C 467 531 285 544 248 447 Z"/>
+          </g>
+        </svg>
+        <figure class="portrait">
+          <img src="./public/images/IMG_20261005_144914.png" alt="Chaitanya outdoors, wearing sunglasses and a gray hoodie" width="1480" height="3264" fetchpriority="high" decoding="async">
+        </figure>
+        <svg class="orbit-svg orbit-front orbit-desktop" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true">
+          <g class="orbit-drift">
+            <path pathLength="1" d="M 197 426 C 301 475 423 502 559 503 C 706 514 871 493 1011 431"/>
+            <path class="orbit-secondary" pathLength="1" d="M 252 370 C 367 388 412 474 547 518 C 685 565 816 522 952 467"/>
+            <text x="192" y="338" transform="rotate(-20 192 338)">curiosity</text>
+            <text x="566" y="557" transform="rotate(4 566 557)">code</text>
+            <text x="948" y="401" transform="rotate(21 948 401)">continue</text>
+          </g>
+        </svg>
+        <svg class="orbit-svg orbit-back orbit-mobile" viewBox="0 0 400 680" preserveAspectRatio="none" aria-hidden="true">
+          <g class="orbit-drift">
+            <path pathLength="1" d="M -10 371 C -4 283 68 226 153 239 C 255 214 364 270 407 367 C 438 454 325 505 221 484 C 119 493 -14 469 -10 371 Z"/>
+            <path class="orbit-secondary" pathLength="1" d="M 0 411 C 45 328 119 284 215 299 C 307 302 382 357 400 431 C 392 504 250 530 170 491 C 88 477 -8 477 0 411 Z"/>
+          </g>
+        </svg>
+        <svg class="orbit-svg orbit-front orbit-mobile" viewBox="0 0 400 680" preserveAspectRatio="none" aria-hidden="true">
+          <g class="orbit-drift">
+            <path pathLength="1" d="M 1 408 C 72 447 126 466 197 459 C 264 465 335 449 399 407"/>
+            <path class="orbit-secondary" pathLength="1" d="M 8 350 C 78 365 123 422 183 447 C 249 477 322 456 391 425"/>
+            <text x="8" y="305" transform="rotate(-24 8 305)">curiosity</text>
+            <text x="177" y="526" transform="rotate(4 177 526)">code</text>
+            <text x="350" y="368" transform="rotate(22 350 368)">continue</text>
+          </g>
+        </svg>
       </div>
-      <div class="scroll-cue" aria-hidden="true">Scroll to explore · ↓</div>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
